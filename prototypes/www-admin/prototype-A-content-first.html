@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>網站管理系統 - Prototype A (內容優先)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; }
+        .editor-content { min-height: 500px; border: 1px solid #e5e7eb; }
+        .preview-frame { border: 1px solid #e5e7eb; background: white; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Top Navigation Bar -->
+    <nav class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+            <h1 class="text-2xl font-black text-gray-900">網站管理系統</h1>
+            <div class="flex space-x-2">
+                <button class="px-3 py-1.5 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">所有頁面</button>
+                <button class="px-3 py-1.5 text-sm bg-blue-50 text-blue-700 border border-blue-300 rounded-lg font-medium">編輯內容</button>
+                <button class="px-3 py-1.5 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">媒體庫</button>
+                <button class="px-3 py-1.5 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">設定</button>
+            </div>
+        </div>
+        <div class="flex items-center space-x-3">
+            <button class="px-4 py-2 text-sm text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50">預覽</button>
+            <button class="px-4 py-2 text-sm bg-green-600 text-white rounded-lg font-medium hover:bg-green-700">儲存變更</button>
+            <div class="flex items-center space-x-2 ml-4 pl-4 border-l border-gray-300">
+                <span class="text-sm text-gray-700">管理員</span>
+                <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">A</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex h-[calc(100vh-73px)]">
+        <!-- Compact Left Sidebar - Page Tree -->
+        <aside class="w-64 bg-white border-r border-gray-200 overflow-y-auto">
+            <div class="p-4">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-bold text-gray-900">頁面結構</h3>
+                    <button class="text-blue-600 hover:text-blue-700 text-sm font-medium">+ 新增</button>
+                </div>
+
+                <!-- Page Tree -->
+                <div class="space-y-1">
+                    <div class="p-2 bg-blue-50 border-l-4 border-blue-600 rounded cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-900">首頁</span>
+                            <span class="text-xs text-green-600">✓ 已發布</span>
+                        </div>
+                    </div>
+
+                    <div class="pl-4">
+                        <div class="p-2 hover:bg-gray-50 rounded cursor-pointer">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-700">關於我們</span>
+                                <span class="text-xs text-green-600">✓</span>
+                            </div>
+                        </div>
+                        <div class="p-2 hover:bg-gray-50 rounded cursor-pointer">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-700">服務項目</span>
+                                <span class="text-xs text-green-600">✓</span>
+                            </div>
+                        </div>
+                        <div class="pl-4">
+                            <div class="p-2 hover:bg-gray-50 rounded cursor-pointer">
+                                <span class="text-sm text-gray-700">核能安全</span>
+                            </div>
+                            <div class="p-2 hover:bg-gray-50 rounded cursor-pointer">
+                                <span class="text-sm text-gray-700">檢測服務</span>
+                            </div>
+                            <div class="p-2 hover:bg-gray-50 rounded cursor-pointer">
+                                <span class="text-sm text-gray-700">諮詢顧問</span>
+                            </div>
+                        </div>
+                        <div class="p-2 hover:bg-gray-50 rounded cursor-pointer">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-700">最新消息</span>
+                                <span class="text-xs text-yellow-600">草稿</span>
+                            </div>
+                        </div>
+                        <div class="p-2 hover:bg-gray-50 rounded cursor-pointer">
+                            <span class="text-sm text-gray-700">聯絡我們</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 p-4">
+                <h3 class="text-sm font-bold text-gray-900 mb-3">快速統計</h3>
+                <div class="space-y-2">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">總頁面數</span>
+                        <span class="font-medium text-gray-900">8</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">已發布</span>
+                        <span class="font-medium text-green-600">5</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">草稿</span>
+                        <span class="font-medium text-yellow-600">3</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Editor -->
+        <main class="flex-1 overflow-y-auto">
+            <div class="p-6">
+                <!-- Page Info Bar -->
+                <div class="bg-white rounded-lg shadow-sm p-4 mb-4 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">首頁</h2>
+                        <div class="flex items-center space-x-3 mt-1">
+                            <span class="text-sm text-gray-600">最後更新：2025-10-22 14:30</span>
+                            <span class="text-sm text-gray-400">|</span>
+                            <span class="text-sm text-gray-600">編輯者：管理員</span>
+                            <span class="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full font-medium">已發布</span>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button class="px-3 py-1.5 text-sm text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50">版本歷史</button>
+                        <button class="px-3 py-1.5 text-sm text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50">SEO 設定</button>
+                    </div>
+                </div>
+
+                <!-- Split View: Editor + Preview -->
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Content Editor -->
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <h3 class="text-sm font-bold text-gray-900 mb-4">內容編輯器</h3>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">頁面標題</label>
+                                <input type="text" value="歡迎來到核能安全網站"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">URL 路徑</label>
+                                <div class="flex">
+                                    <span class="inline-flex items-center px-3 text-sm text-gray-600 bg-gray-50 border border-r-0 border-gray-300 rounded-l-lg">
+                                        https://nuclearweb.com/
+                                    </span>
+                                    <input type="text" value="home"
+                                        class="flex-1 px-3 py-2 border border-gray-300 rounded-r-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">主要內容</label>
+                                <div class="border border-gray-300 rounded-lg p-3 editor-content bg-gray-50">
+                                    <div class="mb-3 flex space-x-2 border-b border-gray-200 pb-2">
+                                        <button class="px-2 py-1 text-sm hover:bg-gray-200 rounded">B</button>
+                                        <button class="px-2 py-1 text-sm hover:bg-gray-200 rounded">I</button>
+                                        <button class="px-2 py-1 text-sm hover:bg-gray-200 rounded">U</button>
+                                        <span class="border-l border-gray-300 mx-1"></span>
+                                        <button class="px-2 py-1 text-sm hover:bg-gray-200 rounded">H1</button>
+                                        <button class="px-2 py-1 text-sm hover:bg-gray-200 rounded">H2</button>
+                                        <span class="border-l border-gray-300 mx-1"></span>
+                                        <button class="px-2 py-1 text-sm hover:bg-gray-200 rounded">🖼️</button>
+                                        <button class="px-2 py-1 text-sm hover:bg-gray-200 rounded">🔗</button>
+                                    </div>
+                                    <textarea class="w-full bg-transparent border-0 focus:outline-none text-sm" rows="15">
+&lt;h1&gt;專業的核能安全服務&lt;/h1&gt;
+
+&lt;p&gt;我們提供全方位的核能安全解決方案，包括：&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;核能設施安全評估&lt;/li&gt;
+  &lt;li&gt;輻射檢測與監控&lt;/li&gt;
+  &lt;li&gt;安全培訓與諮詢&lt;/li&gt;
+  &lt;li&gt;緊急應變計畫&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;擁有超過20年的專業經驗，我們致力於提供最高標準的核能安全服務。&lt;/p&gt;
+                                    </textarea>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">特色圖片</label>
+                                <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-500 cursor-pointer">
+                                    <div class="text-gray-400 mb-2">📷</div>
+                                    <p class="text-sm text-gray-600">點擊或拖曳圖片上傳</p>
+                                    <p class="text-xs text-gray-500 mt-1">建議尺寸: 1200x630px</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Preview -->
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-sm font-bold text-gray-900">即時預覽</h3>
+                            <div class="flex space-x-2">
+                                <button class="p-1.5 text-gray-600 hover:bg-gray-100 rounded">💻</button>
+                                <button class="p-1.5 text-gray-600 hover:bg-gray-100 rounded">📱</button>
+                            </div>
+                        </div>
+
+                        <div class="preview-frame rounded-lg p-6 overflow-y-auto" style="height: 600px;">
+                            <h1 class="text-3xl font-black text-gray-900 mb-4">專業的核能安全服務</h1>
+
+                            <p class="text-gray-700 mb-4">我們提供全方位的核能安全解決方案，包括：</p>
+
+                            <ul class="list-disc list-inside space-y-2 mb-4 text-gray-700">
+                                <li>核能設施安全評估</li>
+                                <li>輻射檢測與監控</li>
+                                <li>安全培訓與諮詢</li>
+                                <li>緊急應變計畫</li>
+                            </ul>
+
+                            <p class="text-gray-700">擁有超過20年的專業經驗，我們致力於提供最高標準的核能安全服務。</p>
+
+                            <div class="mt-6 p-4 bg-gray-100 rounded-lg">
+                                <p class="text-sm text-gray-600 text-center">[特色圖片預覽區域]</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar - Metadata -->
+        <aside class="w-80 bg-white border-l border-gray-200 overflow-y-auto">
+            <div class="p-4">
+                <h3 class="text-sm font-bold text-gray-900 mb-4">頁面設定</h3>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">發布狀態</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option>已發布</option>
+                            <option>草稿</option>
+                            <option>排程發布</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">發布日期</label>
+                        <input type="datetime-local" value="2025-10-22T14:30"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">作者</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option>管理員</option>
+                            <option>編輯者</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">分類</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option>主要頁面</option>
+                            <option>服務介紹</option>
+                            <option>新聞資訊</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">標籤</label>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">核能安全</span>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">專業服務</span>
+                        </div>
+                        <input type="text" placeholder="新增標籤..."
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-4">
+                        <h4 class="text-sm font-bold text-gray-900 mb-3">SEO 設定</h4>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs text-gray-600 mb-1">Meta 標題</label>
+                                <input type="text" value="核能安全專業服務 | NuclearWeb"
+                                    class="w-full px-2 py-1.5 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500">
+                                <p class="text-xs text-gray-500 mt-1">55 / 60 字元</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs text-gray-600 mb-1">Meta 描述</label>
+                                <textarea rows="3"
+                                    class="w-full px-2 py-1.5 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500">提供全方位核能安全解決方案，包括設施評估、輻射檢測、安全培訓等專業服務。</textarea>
+                                <p class="text-xs text-gray-500 mt-1">42 / 160 字元</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs text-gray-600 mb-1">關鍵字</label>
+                                <input type="text" value="核能安全, 輻射檢測, 安全評估"
+                                    class="w-full px-2 py-1.5 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-4">
+                        <h4 class="text-sm font-bold text-gray-900 mb-3">頁面分析</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">本週瀏覽</span>
+                                <span class="font-medium text-gray-900">1,234</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">平均停留</span>
+                                <span class="font-medium text-gray-900">2:45</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">跳出率</span>
+                                <span class="font-medium text-gray-900">35%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</body>
+</html>
